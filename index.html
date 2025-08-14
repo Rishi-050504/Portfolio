@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reshyendra's Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@700;900&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom White Hole Cursor */
+        html {
+            cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32' 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='whitehole' cx='50%25' cy='50%25' r='50%25' fx='50%25' fy='50%25'%3E%3Cstop offset='0%25' style='stop-color:white;stop-opacity:1'/%3E%3Cstop offset='50%25' style='stop-color:white;stop-opacity:0.7'/%3E%3Cstop offset='100%25' style='stop-color:rgba(212,175,55,0);stop-opacity:0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='8' fill='url(%23whitehole)'/%3E%3C/svg%3E") 16 16, auto;
+        }
+        a, button, .btn-interstellar {
+             cursor: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32' 32' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='whitehole' cx='50%25' cy='50%25' r='50%25' fx='50%25' fy='50%25'%3E%3Cstop offset='0%25' style='stop-color:white;stop-opacity:1'/%3E%3Cstop offset='50%25' style='stop-color:white;stop-opacity:0.7'/%3E%3Cstop offset='100%25' style='stop-color:rgba(212,175,55,0);stop-opacity:0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='12' fill='url(%23whitehole)'/%3E%3C/svg%3E") 16 16, pointer;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #010409; }
+        ::-webkit-scrollbar-thumb { background: #d4af37; } /* Gold */
+        ::-webkit-scrollbar-thumb:hover { background: #e6c35c; }
+
+        /* Fonts & Body */
+        .font-interstellar-title { font-family: 'Exo 2', sans-serif; }
+        body {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #010409; /* Deep space black/blue */
+            color: #d1d5db;
+        }
+        
+        /* Hero Section Styling */
+        #home {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+            background-image: linear-gradient(rgba(1, 4, 9, 0.5), rgba(1, 4, 9, 0.8)), url('https://wallpaperaccess.com/full/3509350.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        /* Wrapper for content after hero */
+        .content-wrapper {
+            background-image: linear-gradient(rgba(1, 4, 9, 0.8), rgba(1, 4, 9, 0.8)), url('https://images.unsplash.com/photo-1504333638930-c8787321eee0?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Parallax effect */
+        }
+
+        /* Camera Shake Animation */
+        .hero-content {
+            animation: camera-shake 25s infinite linear;
+        }
+        @keyframes camera-shake {
+            0%, 100% { transform: translate(0, 0) rotate(0); }
+            2%, 6%, 10%, 14% { transform: translate(-1px, 1px) rotate(-0.05deg); }
+            4%, 8%, 12%, 16% { transform: translate(1px, -1px) rotate(0.05deg); }
+            16.1%, 100% { transform: translate(0, 0) rotate(0); }
+        }
+
+        /* Scroll-triggered animations */
+        .scroll-animate {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-animate.in-view {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Sideways Parallax Animations */
+        .scroll-animate-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-animate-left.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .scroll-animate-right {
+            opacity: 0;
+            transform: translateX(50px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .scroll-animate-right.in-view {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+
+        /* Data Card Styling */
+        .data-card {
+            background: rgba(10, 20, 30, 0.3);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.4s ease;
+            position: relative; /* For shimmer */
+            overflow: hidden;   /* For shimmer */
+        }
+        .data-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            background: rgba(10, 20, 30, 0.5);
+            transform: translateY(-5px);
+        }
+        
+        /* Holographic Shimmer Effect */
+        .data-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%);
+            transform: translateX(-200%) skewX(-25deg);
+            transition: transform 0.85s ease;
+        }
+        .data-card:hover::after {
+            transform: translateX(350%) skewX(-25deg);
+        }
+
+
+        /* Button styling */
+        .btn-interstellar {
+            background-color: transparent;
+            border: 1px solid #d4af37;
+            color: #d4af37;
+            text-shadow: 0 0 5px #d4af37;
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+        }
+        .btn-interstellar:hover {
+            background-color: #d4af37;
+            color: #010409;
+            box-shadow: 0 0 15px #d4af37;
+        }
+        
+        /* Tech Icon styling */
+        .tech-icon {
+            height: 48px;
+            width: 48px;
+            margin: 0 auto;
+            filter: grayscale(1) brightness(1.5) contrast(0.5);
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+        .data-card:hover .tech-icon {
+            filter: grayscale(0) brightness(1) contrast(1);
+            opacity: 1;
+            transform: scale(1.1);
+        }
+        
+        /* Gravitational Lensing Effect */
+        header.lensing-effect {
+            backdrop-filter: blur(8px) brightness(1.2);
+        }
+        header {
+            transition: backdrop-filter 0.5s ease-out;
+        }
+
+        /* Typing Animation Cursor */
+        .typing-cursor {
+            display: inline-block;
+            width: 0.75rem; /* Adjust width as needed */
+            height: 4.5rem; /* Adjust height based on font size */
+            background-color: #d4af37;
+            margin-left: 0.5rem;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            from, to { background-color: transparent; }
+            50% { background-color: #d4af37; }
+        }
+
+        /* Form Input Styling */
+        .form-input {
+            background-color: rgba(0,0,0,0.2);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: rgba(212, 175, 55, 0.8);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+
+    </style>
+</head>
+<body class="text-gray-300">
+    <!-- Header -->
+    <header class="bg-black/20 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-yellow-500/20">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-interstellar-title text-white tracking-widest">MY PORTFOLIO</a>
+            <nav class="hidden md:flex space-x-6 items-center text-sm uppercase">
+                <a href="#about" class="hover:text-yellow-400 transition-colors">About</a>
+                <a href="#experience" class="hover:text-yellow-400 transition-colors">Experience</a>
+                <a href="#projects" class="hover:text-yellow-400 transition-colors">Projects</a>
+                <a href="#tech" class="hover:text-yellow-400 transition-colors">Tech Stack</a>
+                <a href="#contact" class="font-bold py-2 px-4 btn-interstellar">Contact</a>
+            </nav>
+            <button id="mobile-menu-button" class="md:hidden text-2xl text-yellow-400">
+                &#9776;
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 space-y-3 bg-black/50 text-sm uppercase">
+             <a href="#about" class="block hover:text-yellow-400 transition-colors">About</a>
+             <a href="#experience" class="block hover:text-yellow-400 transition-colors">Experience</a>
+             <a href="#projects" class="block hover:text-yellow-400 transition-colors">Projects</a>
+             <a href="#tech" class="block hover:text-yellow-400 transition-colors">Tech Stack</a>
+             <a href="#contact" class="block mt-2 font-bold py-2 px-4 btn-interstellar text-center">Contact</a>
+        </div>
+    </header>
+
+    <main class="relative z-10">
+        <!-- Hero Section -->
+        <section id="home" class="flex items-center justify-center text-center">
+            <div class="relative z-10 p-6 hero-content">
+                <h1 id="typing-name" class="text-4xl md:text-7xl text-white font-medium mt-4 mb-8 tracking-widest font-interstellar-title min-h-[100px] md:min-h-[128px]"></h1>
+                <p class="text-xl md:text-2xl text-gray-300 font-medium mt-4 mb-8 tracking-widest">
+                    Full-Stack Developer & Explorer
+                </p>
+                <div>
+                    <a href="#projects" class="font-bold py-3 px-8 btn-interstellar text-lg">
+                        VIEW MY WORK
+                    </a>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Wrapper for the rest of the content -->
+        <div class="content-wrapper">
+            <!-- About Section -->
+            <section id="about" class="py-16 md:py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16 scroll-animate">
+                        <h2 class="text-3xl font-interstellar-title uppercase tracking-widest text-yellow-400">
+                            About Me
+                        </h2>
+                    </div>
+                    <div class="max-w-4xl mx-auto data-card p-8 scroll-animate">
+                        <p class="text-lg text-gray-300 leading-relaxed">
+                             As a final year undergraduate pursuing a degree in Computer Science and Business Systems, I am a Full-Stack Developer actively exploring new opportunities. I am highly proficient in Data Structures, Algorithms, and advanced problem-solving, and I thrive on deconstructing complex challenges to engineer elegant, efficient solutions. Driven by a relentless curiosity and a passion for innovation, my mission is to continuously learn and apply new technologies to build meaningful and impactful applications. When not coding, I explore the worlds of indie movies and diverse genres of music, always searching for new patterns and creative inspiration.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Section -->
+            <section id="experience" class="py-16 md:py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16 scroll-animate">
+                        <h2 class="text-3xl font-interstellar-title uppercase tracking-widest text-yellow-400">
+                            Experience
+                        </h2>
+                    </div>
+                    <div class="max-w-4xl mx-auto grid grid-cols-1 gap-8">
+                        <!-- Log 1 -->
+                        <div class="data-card p-6 scroll-animate">
+                            <h3 class="font-bold text-white text-xl font-interstellar-title">Full-Stack Developer</h3>
+                            <p class="text-sm tracking-wide text-yellow-400 mb-2">CosmuQuanta | July 2023 - Present</p>
+                            <p class="text-gray-400 text-sm">As a core developer, I architected and engineered an innovative AI-powered code review tool. I built the application's full stack, creating a seamless user experience with React, Vite, and Bootstrap, and robust backend services using Node.js and Express. My work involved implementing the file analysis logic that allows the AI to check code against SRS documents, identify errors, and generate refactored code for download. Future developments include integrating local LLMs and building code editor extensions.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Projects Section -->
+            <section id="projects" class="py-16 md:py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12 scroll-animate">
+                         <h2 class="text-3xl font-interstellar-title uppercase tracking-widest text-yellow-400">
+                            Projects
+                        </h2>
+                    </div>
+                    <div class="max-w-5xl mx-auto flex flex-col gap-24">
+                        <!-- Project 1 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center scroll-animate">
+                            <div class="data-card p-2">
+                                <img src="NoteSpace.png " alt="Note Space Project Screenshot" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:text-left">
+                                <p class="text-yellow-400 text-sm">Featured Project</p>
+                                <h3 class="font-interstellar-title text-3xl text-white mb-4">Note Space</h3>
+                                <p class="text-gray-400 text-sm mb-4">A full-stack, real-time note-taking application. Built with a React and Bootstrap frontend powered by Vite, and a robust backend using Node.js, Express, and MongoDB, it allows users to capture and organize ideas seamlessly across devices.</p>
+                                <div class="flex justify-start space-x-4">
+                                    <a href="https://note-space-orcin.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-yellow-400 hover:underline">Live Demo</a>
+                                    <a href="https://github.com/Rishi-050504/NoteSpace" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-yellow-400 hover:underline">Code Base</a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Project 2 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center scroll-animate">
+                            <div class="md:order-last data-card p-2">
+                                <img src="Algorithm-Repo.png" alt="The Algorithm Repo Screenshot" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/600x400/010409/d4af37?text=Preview+Unavailable';">
+                            </div>
+                            <div class="md:text-right">
+                                <p class="text-yellow-400 text-sm">Featured Project</p>
+                                <h3 class="font-interstellar-title text-3xl text-white mb-4">The Algorithm Repo</h3>
+                                <p class="text-gray-400 text-sm mb-4">An interactive study platform for computer science students. Built with React, Vite, and Bootstrap, and powered by Firebase, it serves as a centralized hub for visualizing and understanding important algorithms for interview preparation.</p>
+                                <div class="flex justify-end space-x-4">
+                                    <a href="https://the-algorithm-repo.vercel.app/" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-yellow-400 hover:underline">Live Demo</a>
+                                    <a href="https://github.com/Rishi-050504/The-Algorithm-Repo" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-yellow-400 hover:underline">Code Base</a>
+                                </div>
+                            </div>
+                        </div>
+                         <!-- Project 3 -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center scroll-animate">
+                            <div class="data-card p-2">
+                                <img src="Meal-Bridge.png" alt="Meal-Bridge Project Placeholder" class="w-full h-full object-cover">
+                            </div>
+                            <div class="md:text-left">
+                                <p class="text-yellow-400 text-sm">Featured Project</p>
+                                <h3 class="font-interstellar-title text-3xl text-white mb-4">Meal-Bridge</h3>
+                                <p class="text-gray-400 text-sm mb-4">A collaborative food donation application built to reduce waste. Using Node.js, Express, and Nodemailer, it connects donors with organizations, facilitating efficient food distribution to combat hunger in local communities.</p>
+                                <div class="flex justify-start space-x-4">
+                                    <a href="https://github.com/Rishi-050504/meal-bridge" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-yellow-400 hover:underline">Live Demo</a>
+                                    <a href="https://github.com/Rishi-050504/meal-bridge" target="_blank" rel="noopener noreferrer" class="font-bold text-sm text-yellow-400 hover:underline">Code Base</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Tech Stack Section -->
+            <section id="tech" class="py-16 md:py-20">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16 scroll-animate">
+                        <h2 class="text-3xl font-interstellar-title uppercase tracking-widest text-yellow-400">
+                            Tech Stack
+                        </h2>
+                    </div>
+                    <div class="max-w-5xl mx-auto flex flex-col gap-12">
+                        <!-- Languages -->
+                        <div>
+                            <h3 class="text-lg text-yellow-400/80 mb-6 tracking-widest scroll-animate-left">LANGUAGES</h3>
+                            <div class="flex flex-wrap justify-center gap-8 scroll-animate-left">
+                                <div class="data-card p-4 text-center" title="C"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" class="tech-icon" alt="C"/><p class="text-xs mt-2">C</p></div>
+                                <div class="data-card p-4 text-center" title="C++"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" class="tech-icon" alt="C++"/><p class="text-xs mt-2">C++</p></div>
+                                <div class="data-card p-4 text-center" title="Java"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" class="tech-icon" alt="Java"/><p class="text-xs mt-2">Java</p></div>
+                                <div class="data-card p-4 text-center" title="JavaScript"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" class="tech-icon" alt="JavaScript"/><p class="text-xs mt-2">JavaScript</p></div>
+                                <div class="data-card p-4 text-center" title="SQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" class="tech-icon" alt="SQL"/><p class="text-xs mt-2">SQL</p></div>
+                            </div>
+                        </div>
+                        <!-- Frontend -->
+                        <div>
+                            <h3 class="text-lg text-yellow-400/80 mb-6 tracking-widest scroll-animate-left">FRONTEND & DESIGN</h3>
+                            <div class="flex flex-wrap justify-center gap-8 scroll-animate-left">
+                                <div class="data-card p-4 text-center" title="HTML5"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" class="tech-icon" alt="HTML5"/><p class="text-xs mt-2">HTML5</p></div>
+                                <div class="data-card p-4 text-center" title="CSS3"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" class="tech-icon" alt="CSS3"/><p class="text-xs mt-2">CSS3</p></div>
+                                <div class="data-card p-4 text-center" title="React"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" class="tech-icon" alt="React"/><p class="text-xs mt-2">React</p></div>
+                                <div class="data-card p-4 text-center" title="Bootstrap"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg" class="tech-icon" alt="Bootstrap"/><p class="text-xs mt-2">Bootstrap</p></div>
+                                <div class="data-card p-4 text-center" title="Tailwind CSS"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" class="tech-icon" alt="Tailwind CSS"/><p class="text-xs mt-2">Tailwind</p></div>
+                                <div class="data-card p-4 text-center" title="React Router"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/reactrouter/reactrouter-original.svg" class="tech-icon" alt="React Router"/><p class="text-xs mt-2">React Router</p></div>
+                            </div>
+                        </div>
+                        <!-- Backend & APIs -->
+                        <div>
+                            <h3 class="text-lg text-yellow-400/80 mb-6 tracking-widest scroll-animate-left">BACKEND & APIS</h3>
+                            <div class="flex flex-wrap justify-center gap-8 scroll-animate-left">
+                                <div class="data-card p-4 text-center" title="Node.js"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" class="tech-icon" alt="Node.js"/><p class="text-xs mt-2">Node.js</p></div>
+                                <div class="data-card p-4 text-center" title="Express"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg" class="tech-icon" alt="Express"/><p class="text-xs mt-2">Express</p></div>
+                                <div class="data-card p-4 text-center" title="REST APIs"><svg class="tech-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 12H20M14 6L20 12L14 18" stroke="#d1d5db" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><p class="text-xs mt-2">REST APIs</p></div>
+                                <div class="data-card p-4 text-center" title="Swagger"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swagger/swagger-original.svg" class="tech-icon" alt="Swagger"/><p class="text-xs mt-2">Swagger</p></div>
+                            </div>
+                        </div>
+                        <!-- Databases -->
+                        <div>
+                            <h3 class="text-lg text-yellow-400/80 mb-6 tracking-widest scroll-animate-left">DATABASES</h3>
+                            <div class="flex flex-wrap justify-center gap-8 scroll-animate-left">
+                                <div class="data-card p-4 text-center" title="MySQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original-wordmark.svg" class="tech-icon" alt="MySQL"/><p class="text-xs mt-2">MySQL</p></div>
+                                <div class="data-card p-4 text-center" title="PostgreSQL"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" class="tech-icon" alt="PostgreSQL"/><p class="text-xs mt-2">PostgreSQL</p></div>
+                                <div class="data-card p-4 text-center" title="Firebase"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" class="tech-icon" alt="Firebase"/><p class="text-xs mt-2">Firebase</p></div>
+                                <div class="data-card p-4 text-center" title="MongoDB"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" class="tech-icon" alt="MongoDB"/><p class="text-xs mt-2">MongoDB</p></div>
+                            </div>
+                        </div>
+                        <!-- Tools & Platforms -->
+                        <div>
+                            <h3 class="text-lg text-yellow-400/80 mb-6 tracking-widest scroll-animate-left">TOOLS & PLATFORMS</h3>
+                            <div class="flex flex-wrap justify-center gap-8 scroll-animate-left">
+                                <div class="data-card p-4 text-center" title="Docker"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" class="tech-icon" alt="Docker"/><p class="text-xs mt-2">Docker</p></div>
+                                <div class="data-card p-4 text-center" title="Git"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" class="tech-icon" alt="Git"/><p class="text-xs mt-2">Git</p></div>
+                                <div class="data-card p-4 text-center" title="GitHub"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" class="tech-icon" alt="GitHub"/><p class="text-xs mt-2">GitHub</p></div>
+                                <div class="data-card p-4 text-center" title="Vite"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vitejs/vitejs-original.svg" class="tech-icon" alt="Vite"/><p class="text-xs mt-2">Vite</p></div>
+                                <div class="data-card p-4 text-center" title="Vercel"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" class="tech-icon" alt="Vercel"/><p class="text-xs mt-2">Vercel</p></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-16 md:py-20">
+                <div class="container mx-auto px-6 text-center">
+                    <div class="mb-12 scroll-animate">
+                        <h2 class="text-3xl font-interstellar-title uppercase tracking-widest text-yellow-400">
+                            Contact Me
+                        </h2>
+                    </div>
+                    <div class="max-w-2xl mx-auto scroll-animate">
+                        <p class="text-gray-400 text-lg mb-8">Mankind was born on Earth. It was never meant to die here. If you have a project that requires a leap of faith, send a message. I'll be listening.</p>
+                        <!-- NEW: Contact Form -->
+                        <form action="#" class="data-card p-8 text-left max-w-lg mx-auto flex flex-col gap-6">
+                            <div>
+                                <label for="email" class="block mb-2 text-sm text-yellow-400/80">YOUR EMAIL</label>
+                                <input type="email" id="email" name="email" class="form-input w-full p-3 rounded-sm text-gray-300" placeholder="cooper@endurance.com" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block mb-2 text-sm text-yellow-400/80">MESSAGE</label>
+                                <textarea id="message" name="message" rows="5" class="form-input w-full p-3 rounded-sm text-gray-300" placeholder="Enter your transmission..." required></textarea>
+                            </div>
+                            <button type="submit" class="font-bold py-4 px-10 btn-interstellar text-xl w-full block text-center">
+                                SEND MESSAGE
+                            </button>
+                        </form>
+                        <div class="flex justify-center space-x-6 mt-12">
+                            <!-- Social Icons -->
+                            <a href="mailto:reshyendravenaganti@gmail.com" class="text-gray-500 hover:text-yellow-400 transition-colors" title="Email" target="_blank"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+                            <a href="https://www.linkedin.com/in/reshyendravenaganti/" class="text-gray-500 hover:text-yellow-400 transition-colors" title="LinkedIn" target="_blank"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14zm-7 6.07h-2.9v7h2.9v-7zm-1.45-2.2a1.65 1.65 0 1 0 0-3.3 1.65 1.65 0 0 0 0 3.3zM16.07 9h-2.77v1.83h.04c.54-.9 1.85-1.87 3.6-1.87 3.86 0 4.56 2.39 4.56 5.5v6.47h-2.9v-5.7c0-1.36-.5-2.3-1.66-2.3-1.85 0-2.34 1.3-2.34 2.6v5.4h-2.9v-7z"/></svg></a>
+                            <a href="https://github.com/Rishi-050504" class="text-gray-500 hover:text-yellow-400 transition-colors" title="GitHub" target="_blank"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.492.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.203 2.398.1 2.651.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg></a>
+                            <a href="https://www.instagram.com/reshyendra_0504/" class="text-gray-500 hover:text-yellow-400 transition-colors" title="Instagram" target="_blank"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.85-.07-3.252-.148-4.771-1.691-4.919-4.919-.058-1.265-.069-1.645-.069-4.85s.011-3.585.069-4.85c.149-3.225 1.664-4.771 4.919-4.919C8.416 2.175 8.796 2.163 12 2.163zm0 1.441c-3.119 0-3.482.011-4-708.068-2.828.128-4.237 1.54-4.366 4.366-.057 1.225-.068 1.588-.068 4.708s.011 3.483.068 4.708c.129 2.828 1.54 4.237 4.366 4.366 1.225.057 1.588.068 4.708.068s3.483-.011 4.708-.068c2.828-.129 4.237-1.54 4.366-4.366.057-1.225.068-1.588.068-4.708s-.011-3.483-.068-4.708c-.129-2.828-1.54-4.237-4.366-4.366C15.482 3.614 15.119 3.604 12 3.604zM12 8.25a3.75 3.75 0 100 7.5 3.75 3.75 0 000-7.5zM12 14a2 2 0 110-4 2 2 0 010 4zm6.406-7.18a.938.938 0 100-1.875.938.938 0 000 1.875z"/></svg></a>
+                            <a href="#" class="text-gray-500 hover:text-yellow-400 transition-colors" title="Twitter" target="_blank"><svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black/50 border-t border-yellow-500/20 py-8">
+        <div class="container mx-auto px-6 text-center text-gray-600">
+            <p class="text-sm">"Do not go gentle into that good night; Rage, rage against the dying of the light."</p>
+            <p class="text-xs mt-2">&copy; RESHYENDRA VENAGANTI</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // NEW: Typing Animation
+            const typingElement = document.getElementById('typing-name');
+            const textToType = "RESHYENDRA VENAGANTI";
+            let i = 0;
+
+            function typeWriter() {
+                if (i < textToType.length) {
+                    typingElement.innerHTML = textToType.substring(0, i + 1) + '<span class="typing-cursor"></span>';
+                    i++;
+                    setTimeout(typeWriter, 120); // Adjust typing speed here
+                } else {
+                    // Keeps the cursor blinking after typing is done
+                    typingElement.innerHTML = textToType + '<span class="typing-cursor"></span>';
+                }
+            }
+            
+            typeWriter(); // Start the animation on page load
+
+            // Gravitational Lensing Effect
+            const navLinks = document.querySelectorAll('header nav a');
+            const header = document.querySelector('header');
+
+            navLinks.forEach(link => {
+                link.addEventListener('mouseenter', () => {
+                    header.classList.add('lensing-effect');
+                });
+                link.addEventListener('mouseleave', () => {
+                    header.classList.remove('lensing-effect');
+                });
+            });
+
+
+            // Scroll animation
+            const animatedElements = document.querySelectorAll('.scroll-animate, .scroll-animate-left, .scroll-animate-right');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('in-view');
+                    }
+                });
+            }, { threshold: 0.1 });
+            animatedElements.forEach(el => observer.observe(el));
+
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+            mobileMenuLinks.forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        });
+    </script>
+</body>
+</html>
